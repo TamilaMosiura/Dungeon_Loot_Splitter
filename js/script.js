@@ -2,7 +2,8 @@ const lootItems = [];
 
 let currentPartySize = 0;
 
-// DOM elements
+// These are refferences to important DOM elements
+// this allow to pick them easily later
 const partySizeInput = document.getElementById("party-size");
 const lootNameInput = document.getElementById("loot-name");
 const lootValueInput = document.getElementById("loot-value");
@@ -23,6 +24,7 @@ function changePartySize() {
 
   let partySize = parseInt(partySizeInput.value, 10);
 
+  // Need to validate whether the input is valid
   if (partySizeInput.value === "" || isNaN(partySize)) {
     partyErrorEl.textContent = "Please enter the number of party members.";
     return;
@@ -33,6 +35,7 @@ function changePartySize() {
     return;
   }
 
+  // continue only when input is valid 
   currentPartySize = partySize;
   partyConfirmEl.textContent = "Party size set to " + currentPartySize + " member" + (currentPartySize === 1 ? "!" : "s!");
 }
@@ -43,6 +46,7 @@ function addLoot() {
   const value = parseFloat(lootValueInput.value);
   const name = lootNameInput.value.trim();
 
+  // Validate loot before adding to an array
   if (name === "") {
     lootErrorEl.textContent = "Please enter a loot name.";
     return;
@@ -58,8 +62,10 @@ function addLoot() {
     return;
   }
 
+  // input is valid, can add to the arry
   lootItems.push({ name: name, value: value });
 
+  // after input is added to array, form should be cleaned for the next input
   lootNameInput.value = "";
   lootValueInput.value = "";
 
@@ -119,6 +125,7 @@ function renderLoot() {
   runningTotalEl.textContent = `$${total.toFixed(2)}`;
 }
 
+// I decided to create a function of removing loot as it helps to validate some other scenarious faster
 function removeLoot(index) {
   lootItems.splice(index, 1);
   renderLoot();
@@ -134,6 +141,7 @@ function splitLoot() {
   finalTotalEl.textContent = "—";
   perMemberEl.textContent = "—";
 
+  // do validaiton before calculatings
   if (currentPartySize < 1) {
     splitErrorEl.textContent = "Set a party size first using the Party Setup section.";
     return;
@@ -152,6 +160,7 @@ function splitLoot() {
 
   const perMember = total / currentPartySize;
 
+  // discplay results
   finalTotalEl.textContent = `$${total.toFixed(2)}`;
   perMemberEl.textContent = `$${perMember.toFixed(2)}`;
 }
