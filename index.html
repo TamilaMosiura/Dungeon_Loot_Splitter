@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="author" content="Tamila Mosiura">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dungeon Loot Splitter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Dungeon Loot Splitter</h1>
+  </header>
+
+  <main>
+
+    <section class="panel party-setup-panel">
+      <h2>Party 🎉</h2>
+      <label for="party-size">Number of Party Members:</label>
+      <input type="number" min="1" placeholder="e.g. 4" id="party-size">
+      <p class="error-msg" id="party-error"></p>
+      <p class="confirm-msg" id="party-confirm"></p>
+      <button onclick="changePartySize()">Change Party Size</button>
+    </section>
+
+    <section class="panel" id="add-loot-panel">
+      <h2>Add Loot 🎁</h2>
+      <label for="loot-name">Loot Name:</label>
+      <input type="text" placeholder="e.g. Golden Sword" id="loot-name">
+      <label for="loot-value">Loot Value:</label>
+      <input type="number" min="0" step="0.01" placeholder="e.g. 150.00" id="loot-value">
+      <p class="error-msg" id="loot-error"></p>
+      <button id="add-loot-btn" onclick="addLoot()">Add Loot</button>
+    </section>
+
+    <section class="panel" id="loot-list-panel">
+      <h2>Loot List 📋</h2>
+      <ul id="loot-list">
+        <li class="empty-msg">No loot added yet.</li>
+      </ul>
+      <p class="total-label">Total Loot: <span id="running-total">$0.00</span></p>
+    </section>
+
+    <section class="panel" id="split-loot-panel">
+      <h2>Split Loot 🧮</h2>
+      <button id="split-loot-btn" onclick="splitLoot()">Split Loot</button>
+      <div class="results-area">
+        <p id="split-error" class="error-msg"></p>
+        <p>Total Loot: <span id="final-total">—</span></p>
+        <p>Loot Per Party Member: <span id="per-member">—</span></p>
+      </div>
+    </section>
+
+    <section class="panel explanation">
+      <h2>Logic Explanation</h2>
+      <p>Quick logic chart to show what happens in each step of the application.</p>
+      <img src="./images/logic.png" alt="logic">
+
+      <!-- Array -->
+      <p>
+        <strong>Array:</strong> I decided to use global variable to store all loot items.
+        For that reason I can use it in every function in my code.
+        I store objects there as <code>{ name: string, value: number }</code> which allows me to identify items faster.
+        I like that this time (not like in previous assessment with 2 arrays) we can use objects.
+      </p>
+
+      <!-- Loops -->
+      <p>
+        <strong>Loops:</strong> I built two loops in my code. All of them have comments above, example added here:
+      </p>
+
+      <pre>
+            // Loop 1: calculate total
+            let total = 0;
+            for (let i = 0; i &lt; lootItems.length; i++) {
+              total += lootItems[i].value;
+            }
+      </pre>
+
+      <p>In assessment described next requirements for loops:</p>
+
+      <pre>
+        At least one loop must be used to calculate total loot from the array.
+        At least one loop must be used to render the loot list dynamically in the DOM.
+        At least one loop must be written using a traditional for loop.
+      </pre>
+      <p>All of them covered in my code. Loops needed to make the same action a lot of number.</p>
+
+      <!-- Event Listeners -->
+      <p>
+        <strong>Event Listeners:</strong> As requested I've added event listeners to my code in HTML.
+        I think that this is important for user usability.
+        The buttons have listeners, but I also added additional listeners to mobile where the "Enter" key is more useful
+        than a separate button.
+      </p>
+
+      <!-- DOM -->
+      <p>
+        <strong>DOM Access:</strong> As required, all actionalbe elements have ids so that is very easy to access them
+        in JavaScript.
+        Below I shown all of them
+      </p>
+      <pre>
+          const partySizeInput = document.getElementById("party-size");
+          const lootNameInput = document.getElementById("loot-name");
+          const lootValueInput = document.getElementById("loot-value");
+          const addLootBtn = document.getElementById("add-loot-btn");
+          const splitLootBtn = document.getElementById("split-loot-btn");
+          const lootListEl = document.getElementById("loot-list");
+          const runningTotalEl = document.getElementById("running-total");
+          const finalTotalEl = document.getElementById("final-total");
+          const perMemberEl = document.getElementById("per-member");
+          const partyErrorEl = document.getElementById("party-error");
+          const partyConfirmEl = document.getElementById("party-confirm");
+          const lootErrorEl = document.getElementById("loot-error");
+          const splitErrorEl = document.getElementById("split-error");
+      </pre>
+
+      <!-- Data Validation -->
+      <p>
+        <strong>Data Validation:</strong>
+        All validation logic was built in JavaScript. I check if the input values are correct and if not I show error
+        messages to user.
+        Good example of that is validation for party size input:
+      </p>
+      <pre>
+          if (partySizeInput.value === "" || isNaN(partySize)) {
+            partyErrorEl.textContent = "Please enter the number of party members.";
+            return;
+          }
+
+          if (partySize &lt; 1) {
+            partyErrorEl.textContent = "Party size must be at least 1.";
+            return;
+          }
+      </pre>
+
+      <!-- Conditional Logic -->
+      <p>
+        <strong>Conditional Logic:</strong>
+        I used conditional logic in many places in my code. It is important to check if the user input is correct before
+        doing any calculations.
+        For example, before splitting loot I checked if the party size is set and if there is any loot to split:
+      </p>
+      <pre>
+          if (currentPartySize &lt; 1) {
+            splitErrorEl.textContent = "Set a party size first using the Party Setup section.";
+            return;
+          }
+
+          if (lootItems.length === 0) {
+            splitErrorEl.textContent = "No loot to split! Add some loot first.";
+            return;
+          }
+      </pre>
+
+      <!-- Functions -->
+      <p>
+        <strong>Functions:</strong>
+        Functions used in my code to make it more readable and easy to use.
+        For example, I created functions like <code> changePartySize(), addLoot(), splitLoot(), renderLoot()</code> to
+        handle different actions in the application.
+        Each function has a specific purpose and makes the code more organized.
+      <pre>
+            if (currentPartySize &lt; 1) {
+              splitErrorEl.textContent = "Set a party size first using the Party Setup section.";
+              return;
+            }
+
+            if (lootItems.length === 0) {
+              splitErrorEl.textContent = "No loot to split! Add some loot first.";
+              return;
+            }
+        </pre>
+      <p>
+        Moreover I used anonymous functions in event listeners to make the code more readable.
+      </p>
+      <pre>
+          lootValueInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+              addLoot();
+            }
+          });
+      </pre>
+
+      <!-- Currency Formatting -->
+      <p>
+        <strong>Currency Formatting:</strong>
+        This was the most easy part, as we did it already a lot of times before.
+      </p>
+      <pre>
+            finalTotalEl.textContent = `$${total.toFixed(2)}`;
+            perMemberEl.textContent = `$${perMember.toFixed(2)}`;
+        </pre>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
